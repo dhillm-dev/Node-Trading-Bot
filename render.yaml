@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: trading-bridge-bot
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: SECRET
+        sync: false
+      - key: QUEUE_SECRET
+        sync: false
